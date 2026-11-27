@@ -4,11 +4,12 @@ import (
 	"bytes"
 	"testing"
 
+	codecpb "go.unistack.org/micro-proto/v5/codec"
 	"go.unistack.org/micro/v5/codec"
 )
 
 func TestFrame(t *testing.T) {
-	s := &codec.Frame{Data: []byte("test")}
+	s := &codecpb.Frame{Data: []byte("test")}
 
 	buf, err := NewCodec().Marshal(s)
 	if err != nil {
@@ -22,10 +23,10 @@ func TestFrame(t *testing.T) {
 func TestFrameFlatten(t *testing.T) {
 	s := &struct {
 		One  string
-		Name *codec.Frame `json:"name" codec:"flatten"`
+		Name *codecpb.Frame `json:"name" codec:"flatten"`
 	}{
 		One:  "xx",
-		Name: &codec.Frame{Data: []byte("test")},
+		Name: &codecpb.Frame{Data: []byte("test")},
 	}
 
 	buf, err := NewCodec(codec.Flatten(true)).Marshal(s)

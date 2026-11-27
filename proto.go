@@ -58,8 +58,6 @@ func (c *protoCodec) Marshal(v interface{}, opts ...codec.Option) ([]byte, error
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		return m.Data, nil
 	case *pb.Frame:
 		return m.Data, nil
 	case proto.Message:
@@ -96,9 +94,6 @@ func (c *protoCodec) Unmarshal(d []byte, v interface{}, opts ...codec.Option) er
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		m.Data = d
-		return nil
 	case *pb.Frame:
 		m.Data = d
 		return nil
@@ -146,8 +141,6 @@ func (c *protoCodecV2) Marshal(d []byte, v interface{}, opts ...codec.Option) ([
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		return m.Data, nil
 	case *pb.Frame:
 		return m.Data, nil
 	case proto.Message:
@@ -180,9 +173,6 @@ func (c *protoCodecV2) Unmarshal(d []byte, v interface{}, opts ...codec.Option) 
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		m.Data = d
-		return nil
 	case *pb.Frame:
 		m.Data = d
 		return nil
@@ -239,11 +229,6 @@ func (c *protoCodecGRPC) Marshal(v any) (out mem.BufferSlice, err error) {
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		buf := c.bp.Get(len(m.Data))
-		*buf = append((*buf)[:0], m.Data...)
-		out = append(out, mem.NewBuffer(buf, c.bp))
-		return out, nil
 	case *pb.Frame:
 		buf := c.bp.Get(len(m.Data))
 		*buf = append((*buf)[:0], m.Data...)
@@ -288,9 +273,6 @@ func (c *protoCodecGRPC) Unmarshal(data mem.BufferSlice, v any) (err error) {
 	defer buf.Free()
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		m.Data = buf.ReadOnlyData()
-		return nil
 	case *pb.Frame:
 		m.Data = buf.ReadOnlyData()
 		return nil
