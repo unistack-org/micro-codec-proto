@@ -6,7 +6,7 @@ require (
 	go.unistack.org/micro-proto/v5 v5.0.0
 	go.unistack.org/micro/v5 v5.0.4
 	google.golang.org/grpc v1.83.2
-	google.golang.org/protobuf v1.36.11
+	google.golang.org/protobuf v1.36.12
 )
 
 require (
